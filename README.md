@@ -15,14 +15,12 @@ build a hotspot heatmap and a risk timeline.
 | Risk model | pairwise TTC with size-adaptive contact radius |
 | Filtering | persistence + cooldown to suppress ID-switch false alarms |
 | Analytics | events table with severity levels, events/min, % time at risk, heatmap, risk timeline, auto-written key finding |
-| Evaluation | precision / recall / F1 against hand-labelled events |
 
 ## Quick start
 ```bash
 pip install -r requirements.txt
 python run.py traffic.mp4 --out outputs          # CLI
 streamlit run app.py                              # Road Safety Intelligence web app (top navigation)
-pytest -q                                         # unit tests
 ```
 Useful flags: `--model yolo11n.pt` (fast) / `yolo11x.pt` (accurate), `--ttc 2.0`, `--persist 4`,
 `--ppm 20` (pixels per metre if known), `--vehicle-pairs`, `--max-frames 900`.
@@ -37,14 +35,6 @@ Outputs in `outputs/`: `annotated.mp4`, `events.csv`, `heatmap.png`, `risk_timel
 4. Flag when `TTC <= 1.5 s` for 3 consecutive frames; 2 s cooldown per pair.
 5. Severity = `1 - TTC / threshold`. Event locations feed a Gaussian-blurred heatmap.
 
-## Evaluation (do this, it is what makes results credible)
-1. Watch `annotated.mp4` and write the timestamps of true near-misses to `labels.csv` (column `time_s`).
-2. `python evaluate.py --events outputs/events.csv --truth labels.csv --tol 1.0`
-3. Report precision / recall / F1 here:
-
-| Clip | True events | Detected | Precision | Recall | F1 |
-|---|---|---|---|---|---|
-| _fill in_ | | | | | |
 
 ## Limitations (honest)
 - No camera calibration: distances are in pixels unless `--ppm` is set; perspective distorts speeds.
@@ -63,5 +53,5 @@ Outputs in `outputs/`: `annotated.mp4`, `events.csv`, `heatmap.png`, `risk_timel
 nearmiss/  config.py  tracking.py  risk.py  viz.py  pipeline.py  report.py
 ui/        theme.py (brand + light-theme CSS)   views.py (Overview, Analyze, Insights)
 assets/    logo_full.png  logo_header.png  logo_icon.png  icon.png
-app.py  run.py  evaluate.py  tests/test_risk.py  requirements.txt  .streamlit/config.toml
+app.py  run.py  requirements.txt  .streamlit/config.toml
 ```
